@@ -1,3 +1,4 @@
+// backend safe
 const { app, BrowserWindow, dialog, ipcMain } = require("electron");
 const fs = require("fs/promises");
 const path = require("path");
@@ -6,7 +7,7 @@ const { loginAmazon, getAmazonOrders } = require("./scraper/amazon");
 const { loginFlipkart, getFlipkartOrders } = require("./scraper/flipkart");
 
 const isPackaged = app.isPackaged;
-const storageRoot = isPackaged ? app.getPath("userData") : __dirname;
+const storageRoot = isPackaged ? app.getPath("userData") : path.join(__dirname, "..");
 const sessionsDir = path.join(storageRoot, "sessions");
 const dataDir = path.join(storageRoot, "data");
 const ordersFile = path.join(dataDir, "orders.json");
@@ -198,7 +199,7 @@ function createWindow() {
     },
   });
 
-  window.loadFile(path.join(__dirname, "frontend", "index.html"));
+  window.loadFile(path.join(__dirname, "..", "frontend", "index.html"));
 }
 
 app.whenReady().then(async () => {
