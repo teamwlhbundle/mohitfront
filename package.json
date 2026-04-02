@@ -1,0 +1,52 @@
+{
+  "name": "order-history-desktop-app",
+  "version": "1.0.0",
+  "description": "Electron desktop app to login and scrape Amazon/Flipkart order history for personal use.",
+  "main": "main.js",
+  "author": "Desktop App Team",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build:win": "electron-builder --win nsis",
+    "check": "node -e \"require('./scraper/amazon'); require('./scraper/flipkart'); console.log('Scraper modules loaded successfully')\""
+  },
+  "dependencies": {
+    "playwright": "^1.53.1"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.personal.orderhistory.desktop",
+    "productName": "Order History Desktop App",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "scraper/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
