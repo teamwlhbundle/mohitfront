@@ -198,7 +198,7 @@ function createWindow() {
     },
   });
 
-  window.loadFile(path.join(__dirname, "renderer", "index.html"));
+  window.loadFile(path.join(__dirname, "frontend", "index.html"));
 }
 
 app.whenReady().then(async () => {
