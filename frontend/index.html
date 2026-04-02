@@ -1,0 +1,80 @@
+<!-- frontend safe only -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order History Desktop App</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>Order History Desktop App</h1>
+        <p>Amazon aur Flipkart orders scrape karo (personal use only).</p>
+      </header>
+
+      <section class="controls">
+        <div class="row">
+          <label for="accountInput">Account Name</label>
+          <input
+            id="accountInput"
+            type="text"
+            placeholder="e.g. personal1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="row">
+          <button id="amazonLoginBtn">Login Amazon</button>
+          <button id="flipkartLoginBtn">Login Flipkart</button>
+          <button id="fetchOrdersBtn" class="primary">Fetch Orders</button>
+          <button id="exportBtn" disabled>Export to JSON</button>
+        </div>
+
+        <div class="row">
+          <label for="accountSelect">Select Saved Account</label>
+          <select id="accountSelect">
+            <option value="">-- Choose account --</option>
+          </select>
+          <button id="refreshAccountsBtn">Refresh Accounts</button>
+        </div>
+      </section>
+
+      <section class="status">
+        <div id="loadingIndicator" class="loading hidden">Loading...</div>
+        <div id="summaryText" class="summary">No action yet.</div>
+      </section>
+
+      <section class="orders">
+        <h2>Orders</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Account</th>
+                <th>Product Title</th>
+                <th>Price</th>
+                <th>Order Date</th>
+                <th>Order ID</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr>
+                <td colspan="6" class="empty-row">No orders available.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="logs">
+        <h2>Logs</h2>
+        <pre id="logPanel">App started.</pre>
+      </section>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
